@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل باريس - Paris Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --primary: #FF385C;
+  --primary-dark: #E31C5F;
+  --secondary: #00A699;
+  --text: #222;
+  --text-light: #717171;
+  --bg: #FFF;
+  --bg-alt: #F7F7F7;
+  --border: #EBEBEB;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+}
+.header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-icon { font-size: 32px; }
+.logo h1 { font-size: 24px; font-weight: 700; color: var(--primary); }
+.nav-tabs { display: flex; gap: 8px; }
+.nav-tab {
+  background: none; border: none; padding: 10px 20px;
+  font-family: inherit; font-size: 15px; font-weight: 500;
+  color: var(--text-light); cursor: pointer; border-radius: 24px;
+}
+.nav-tab:hover { background: var(--bg-alt); }
+.nav-tab.active { background: var(--text); color: white; }
+
+.search-section { padding: 16px 24px; background: var(--bg); }
+.search-box { max-width: 600px; margin: 0 auto; position: relative; }
+.search-input {
+  width: 100%; padding: 14px 48px 14px 16px;
+  font-family: inherit; font-size: 16px;
+  border: 2px solid var(--border); border-radius: 40px;
+  background: var(--bg-alt); outline: none;
+}
+.search-input:focus { border-color: var(--text); background: white; }
+.search-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+
+.filters { padding: 0 24px 16px; overflow-x: auto; }
+.filters-inner { display: flex; gap: 8px; max-width: 1400px; margin: 0 auto; }
+.filter-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 16px; background: white;
+  border: 1px solid var(--border); border-radius: 30px;
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--text); }
+.filter-btn.active { background: var(--text); color: white; border-color: var(--text); }
+
+.main { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.view { display: none; }
+.view.active { display: block; }
+.results-count { font-size: 14px; color: var(--text-light); margin-bottom: 20px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+.card {
+  background: white; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.card-img {
+  position: relative; width: 100%; aspect-ratio: 16/10;
+  overflow: hidden; background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-img .placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: white; font-size: 48px;
+}
+.card-img .placeholder span { font-size: 14px; margin-top: 8px; }
+.card-tag {
+  position: absolute; top: 12px; right: 12px;
+  background: white; padding: 6px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 4px;
+}
+.card-body { padding: 16px; }
+.card-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.card-desc {
+  font-size: 14px; color: var(--text-light); margin-bottom: 12px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.badge { background: var(--bg-alt); padding: 4px 10px; border-radius: 20px; font-size: 12px; color: var(--text-light); }
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.card-meta { display: flex; gap: 12px; font-size: 13px; color: var(--text-light); }
+.map-btn {
+  background: var(--primary); color: white; border: none;
+  padding: 8px 14px; border-radius: 8px;
+  font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.map-btn:hover { background: var(--primary-dark); }
+
+/* Modal */
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal.active { display: flex; }
+.modal-box {
+  background: white; border-radius: 24px; max-width: 800px; width: 100%;
+  max-height: 90vh; overflow-y: auto; position: relative;
+}
+.modal-close {
+  position: absolute; top: 16px; left: 16px; z-index: 10;
+  background: white; border: none; width: 36px; height: 36px;
+  border-radius: 50%; font-size: 18px; cursor: pointer; box-shadow: var(--shadow);
+}
+.modal-hero {
+  width: 100%; height: 300px; position: relative;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+.modal-hero .placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 80px;
+}
+.modal-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 60px 24px 24px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+}
+.modal-title { font-size: 28px; font-weight: 700; }
+.modal-subtitle { font-size: 16px; opacity: 0.85; }
+
+.gallery { padding: 16px 24px; background: var(--bg-alt); }
+.gallery-title { font-size: 14px; font-weight: 600; color: var(--text-light); margin-bottom: 12px; }
+.gallery-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+.gallery-item {
+  flex-shrink: 0; width: 120px; height: 90px;
+  border-radius: 8px; overflow: hidden; cursor: pointer;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-item.active { box-shadow: 0 0 0 3px var(--primary); }
+
+.photo-btns { display: flex; gap: 10px; padding: 12px 24px; flex-wrap: wrap; }
+.photo-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 16px; background: white;
+  border: 2px solid var(--border); border-radius: var(--radius);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text); cursor: pointer; text-decoration: none;
+}
+.photo-btn:hover { border-color: var(--primary); color: var(--primary); }
+.photo-btn.primary { background: var(--primary); border-color: var(--primary); color: white; }
+
+.modal-content { padding: 24px; }
+.facts {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  padding: 16px; background: var(--bg-alt); border-radius: var(--radius); margin-bottom: 24px;
+}
+.fact { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.section { margin-bottom: 24px; }
+.section-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.section-text { color: var(--text-light); line-height: 1.8; }
+.list { list-style: none; }
+.list li { padding: 8px 0; padding-right: 28px; position: relative; color: var(--text-light); }
+.list.check li::before { content: "✓"; position: absolute; right: 0; color: var(--secondary); font-weight: bold; }
+.list.tip li::before { content: "💡"; position: absolute; right: 0; }
+
+.modal-actions { display: flex; gap: 12px; padding: 24px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.action-btn {
+  flex: 1; min-width: 140px; padding: 14px;
+  border-radius: var(--radius); font-family: inherit;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none;
+}
+.action-btn.primary { background: var(--primary); color: white; border: none; }
+.action-btn.secondary { background: white; color: var(--text); border: 2px solid var(--text); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+  z-index: 2000; display: none; align-items: center; justify-content: center;
+}
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px; }
+.lb-close, .lb-nav {
+  position: absolute; background: rgba(255,255,255,0.2);
+  border: none; border-radius: 50%; color: white; cursor: pointer;
+}
+.lb-close { top: 20px; left: 20px; width: 44px; height: 44px; font-size: 24px; }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 50px; height: 50px; font-size: 24px; }
+.lb-nav.prev { right: 20px; }
+.lb-nav.next { left: 20px; }
+.lb-counter {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  color: white; background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 20px;
+}
+
+/* Itinerary */
+.itin-header { text-align: center; margin-bottom: 32px; }
+.itin-header h2 { font-size: 28px; font-weight: 700; }
+.itin-header p { color: var(--text-light); }
+.itin-content { max-width: 800px; margin: 0 auto; }
+.itin-day { margin-bottom: 40px; }
+.day-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.day-num {
+  background: var(--primary); color: white;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700;
+}
+.day-title { font-size: 22px; font-weight: 600; }
+.time-slot { margin-bottom: 24px; }
+.slot-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--text-light); }
+.slot-places { display: flex; flex-direction: column; gap: 12px; padding-right: 32px; border-right: 2px solid var(--border); }
+.itin-card {
+  display: flex; gap: 16px; padding: 16px;
+  background: white; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
+}
+.itin-card:hover { border-color: var(--primary); }
+.itin-img { width: 80px; height: 80px; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg, #667eea, #764ba2); }
+.itin-img img { width: 100%; height: 100%; object-fit: cover; }
+.itin-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.itin-dur { font-size: 14px; color: var(--text-light); }
+
+.empty { text-align: center; padding: 60px 20px; }
+.empty-icon { font-size: 64px; margin-bottom: 16px; }
+
+/* Gradient backgrounds for categories */
+.bg-museum { background: linear-gradient(135deg, #0288D1, #01579B); }
+.bg-gallery { background: linear-gradient(135deg, #7B1FA2, #4A148C); }
+.bg-patisserie { background: linear-gradient(135deg, #F57C00, #E65100); }
+.bg-cafe { background: linear-gradient(135deg, #795548, #4E342E); }
+.bg-restaurant { background: linear-gradient(135deg, #E64A19, #BF360C); }
+.bg-shopping { background: linear-gradient(135deg, #E91E63, #AD1457); }
+.bg-antique { background: linear-gradient(135deg, #8D6E63, #5D4037); }
+.bg-landmark { background: linear-gradient(135deg, #3F51B5, #1A237E); }
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+  .modal-hero { height: 220px; }
+  .modal-title { font-size: 22px; }
+  .facts { flex-direction: column; }
+  .modal-actions, .photo-btns { flex-direction: column; }
+}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <div class="logo"><span class="logo-icon">🗼</span><h1>دليل باريس</h1></div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-view="explore">استكشف</button>
+      <button class="nav-tab" data-view="itinerary">الرحلة</button>
+    </nav>
+  </div>
+</header>
+
+<section class="search-section">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="ابحث عن مكان..." class="search-input">
+  </div>
+</section>
+
+<section class="filters">
+  <div class="filters-inner">
+    <button class="filter-btn active" data-cat="all">✨ الكل</button>
+    <button class="filter-btn" data-cat="museum">🏛️ متاحف</button>
+    <button class="filter-btn" data-cat="restaurant">🍽️ مطاعم</button>
+    <button class="filter-btn" data-cat="patisserie">🥐 حلويات</button>
+    <button class="filter-btn" data-cat="shopping">🛍️ تسوق</button>
+    <button class="filter-btn" data-cat="gallery">🎨 غاليريات</button>
+    <button class="filter-btn" data-cat="landmark">📍 معالم</button>
+  </div>
+</section>
+
+<main class="main">
+  <div id="exploreView" class="view active">
+    <p class="results-count"><span id="count">0</span> مكان</p>
+    <div id="grid" class="grid"></div>
+  </div>
+  <div id="itineraryView" class="view">
+    <div class="itin-header">
+      <h2>برنامج الرحلة المقترح</h2>
+      <p>مخطط بناءً على قرب المواقع</p>
+    </div>
+    <div id="itinContent" class="itin-content"></div>
+  </div>
+</main>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-nav prev" id="lbPrev">❮</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav next" id="lbNext">❯</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<script>
+// Places data with search terms for fetching real images
+const PLACES = [
+  { id: 1, name: "Musée d'Orsay", nameAr: "متحف أورسيه", lat: 48.86, lon: 2.33, cat: "museum", badges: ["فن", "انطباعية"], searchTerm: "musee orsay paris interior", desc: "من أهم متاحف العالم للفن الانطباعي. محطة قطار سابقة تحولت لمتحف.", highlights: ["أعمال مونيه وفان غوخ", "الساعة الزجاجية الشهيرة"], tips: ["تجنب الثلاثاء المجاني", "المقهى العلوي رائع"], time: "مساءً", duration: "٣-٤ ساعات", budget: "متوسط" },
+  { id: 2, name: "Musée du Louvre", nameAr: "متحف اللوفر", lat: 48.86, lon: 2.34, cat: "museum", badges: ["فن", "تاريخ"], searchTerm: "louvre museum paris pyramid", desc: "أكبر متحف في العالم. يضم الموناليزا وآلاف التحف الفنية.", highlights: ["لوحة الموناليزا", "هرم اللوفر الزجاجي"], tips: ["احجز مسبقاً", "خصص يوم كامل"], time: "صباحاً", duration: "٤-٦ ساعات", budget: "متوسط" },
+  { id: 3, name: "Fondation Louis Vuitton", nameAr: "مؤسسة لويس فيتون", lat: 48.88, lon: 2.26, cat: "museum", badges: ["معمار", "فن معاصر"], searchTerm: "fondation louis vuitton building paris", desc: "تحفة معمارية من تصميم فرانك غيري. مبنى زجاجي مذهل.", highlights: ["المبنى عمل فني", "إطلالات بانورامية"], tips: ["تحقق من المعرض الحالي", "الغروب رائع"], time: "مساءً للغروب", duration: "٢-٣ ساعات", budget: "مرتفع" },
+  { id: 4, name: "Musée de l'Orangerie", nameAr: "متحف الأورانجري", lat: 48.86, lon: 2.32, cat: "museum", badges: ["مونيه", "انطباعية"], searchTerm: "orangerie museum monet water lilies", desc: "يضم لوحات زنابق الماء الضخمة لكلود مونيه.", highlights: ["لوحات زنابق الماء", "قاعات مصممة خصيصاً"], tips: ["اذهب صباحاً للهدوء"], time: "صباحاً", duration: "١-٢ ساعة", budget: "متوسط" },
+  { id: 5, name: "Hôtel de la Marine", nameAr: "أوتيل دو لا مارين", lat: 48.87, lon: 2.32, cat: "museum", badges: ["تاريخ", "آل ثاني"], searchTerm: "hotel de la marine paris place concorde", desc: "قصر تاريخي يضم مجموعة آل ثاني الفنية الاستثنائية.", highlights: ["مجموعة آل ثاني", "إطلالة على الكونكورد"], tips: ["تجربة لا تفوّت", "الجولة الصوتية ممتازة"], time: "صباحاً", duration: "٢-٣ ساعات", budget: "متوسط" },
+  { id: 6, name: "Tour Eiffel", nameAr: "برج إيفل", lat: 48.86, lon: 2.29, cat: "landmark", badges: ["أيقوني", "إطلالة"], searchTerm: "eiffel tower paris night", desc: "الرمز الأيقوني لباريس. إطلالة بانورامية رائعة.", highlights: ["إطلالة ٣٦٠ درجة", "إضاءة ليلية ساحرة"], tips: ["احجز مسبقاً", "الليل ساحر"], time: "قبل الغروب", duration: "٢-٣ ساعات", budget: "متوسط" },
+  { id: 7, name: "Sacré-Cœur", nameAr: "كنيسة القلب المقدس", lat: 48.89, lon: 2.34, cat: "landmark", badges: ["كنيسة", "إطلالة"], searchTerm: "sacre coeur basilica paris montmartre", desc: "الكنيسة البيضاء على تل مونمارتر. إطلالة بانورامية.", highlights: ["إطلالة بانورامية", "معمار بيزنطي"], tips: ["اصعد الدرج", "الغروب رائع"], time: "قبل الغروب", duration: "١ ساعة", budget: "مجاني" },
+  { id: 8, name: "Arc de Triomphe", nameAr: "قوس النصر", lat: 48.87, lon: 2.30, cat: "landmark", badges: ["تاريخي", "شانزليزيه"], searchTerm: "arc de triomphe paris champs elysees", desc: "قوس النصر في نهاية الشانزليزيه. إطلالة رائعة من الأعلى.", highlights: ["إطلالة على ١٢ شارع", "نصب تذكاري"], tips: ["اصعد للأعلى", "الغروب مثالي"], time: "قبل الغروب", duration: "١-٢ ساعة", budget: "متوسط" },
+  { id: 9, name: "Place du Tertre", nameAr: "ساحة الفنانين", lat: 48.89, lon: 2.34, cat: "landmark", badges: ["فنانين", "مونمارتر"], searchTerm: "place du tertre montmartre artists", desc: "ساحة الفنانين الشهيرة في مونمارتر.", highlights: ["فنانون يرسمون", "بورتريهات شخصية"], tips: ["فاوض على الأسعار"], time: "صباحاً", duration: "١ ساعة", budget: "حسب الرغبة" },
+  { id: 10, name: "Galerie Vivienne", nameAr: "ممر فيفيان", lat: 48.87, lon: 2.34, cat: "landmark", badges: ["ممر تاريخي", "معمار"], searchTerm: "galerie vivienne paris passage", desc: "من أجمل الممرات المسقوفة في باريس.", highlights: ["معمار مذهل", "أرضية فسيفساء"], tips: ["مثالي للتصوير"], time: "أي وقت", duration: "٣٠ دقيقة", budget: "مجاني" },
+  { id: 11, name: "Cédric Grolet", nameAr: "سيدريك غروليه", lat: 48.87, lon: 2.33, cat: "patisserie", badges: ["حلويات", "مشاهير"], searchTerm: "cedric grolet pastry fruit tart", desc: "أفضل صانع حلويات في العالم. حلوياته تحف فنية.", highlights: ["حلوى سانت أونوريه", "حلويات فواكه"], tips: ["توقع طابور", "الأسعار مرتفعة"], time: "صباحاً", duration: "٣٠ دقيقة", budget: "مرتفع" },
+  { id: 12, name: "Pierre Hermé", nameAr: "بيير إيرميه", lat: 48.85, lon: 2.34, cat: "patisserie", badges: ["ماكارون", "فاخر"], searchTerm: "pierre herme macaron paris", desc: "ملك الماكارون الفرنسي. نكهات مبتكرة.", highlights: ["ماكارون فريد", "إسباهان الشهير"], tips: ["جرب إسباهان"], time: "أي وقت", duration: "٢٠ دقيقة", budget: "مرتفع" },
+  { id: 13, name: "Ladurée", nameAr: "لادوريه", lat: 48.87, lon: 2.33, cat: "patisserie", badges: ["ماكارون", "تاريخي"], searchTerm: "laduree paris macarons champs elysees", desc: "دار الماكارون الأسطورية منذ ١٨٦٢.", highlights: ["ماكارون أصلي", "صالون شاي تاريخي"], tips: ["اجلس في الصالون"], time: "بعد الظهر", duration: "١ ساعة", budget: "مرتفع" },
+  { id: 14, name: "L'As du Fallafel", nameAr: "ملك الفلافل", lat: 48.86, lon: 2.36, cat: "restaurant", badges: ["فلافل", "شعبي"], searchTerm: "las du fallafel paris marais", desc: "أشهر مطعم فلافل في باريس وأوروبا.", highlights: ["فلافل طازجة", "شاورما ممتازة"], tips: ["توقع طابور الأحد", "مغلق السبت"], time: "ظهراً", duration: "٣٠ دقيقة", budget: "منخفض" },
+  { id: 15, name: "Le Procope", nameAr: "لو بروكوب", lat: 48.85, lon: 2.34, cat: "restaurant", badges: ["تاريخي", "فرنسي"], searchTerm: "le procope paris oldest cafe restaurant", desc: "أقدم مقهى في باريس منذ ١٦٨٦.", highlights: ["أقدم مقهى", "ديكور تاريخي"], tips: ["تغدى للتجربة التاريخية"], time: "غداء", duration: "١.٥ ساعة", budget: "متوسط" },
+  { id: 16, name: "Le Relais de l'Entrecôte", nameAr: "لو ريليه", lat: 48.84, lon: 2.33, cat: "restaurant", badges: ["ستيك", "شعبي"], searchTerm: "relais entrecote steak frites paris", desc: "مطعم ستيك بقائمة واحدة: سلطة ثم ستيك.", highlights: ["ستيك بصلصة سرية", "بطاطس لا نهائية"], tips: ["لا حجز - توقع طابور"], time: "غداء أو عشاء", duration: "١ ساعة", budget: "متوسط" },
+  { id: 17, name: "La Maison Rose", nameAr: "البيت الوردي", lat: 48.89, lon: 2.34, cat: "restaurant", badges: ["مونمارتر", "تصوير"], searchTerm: "la maison rose montmartre pink house", desc: "مطعم وردي أيقوني في مونمارتر.", highlights: ["مبنى وردي أيقوني", "موقع مثالي للتصوير"], tips: ["للتصوير أكثر من الطعام"], time: "صباحاً للتصوير", duration: "١ ساعة", budget: "متوسط" },
+  { id: 18, name: "Galeries Lafayette", nameAr: "غاليري لافاييت", lat: 48.87, lon: 2.33, cat: "shopping", badges: ["تسوق", "إطلالة"], searchTerm: "galeries lafayette paris dome interior", desc: "أشهر متجر في باريس. القبة الزجاجية تحفة.", highlights: ["القبة الزجاجية", "إطلالة مجانية من السطح"], tips: ["اطلع السطح للإطلالة"], time: "صباحاً", duration: "٢-٣ ساعات", budget: "حسب التسوق" },
+  { id: 19, name: "Merci", nameAr: "ميرسي", lat: 48.86, lon: 2.37, cat: "shopping", badges: ["تصميم", "مقهى"], searchTerm: "merci concept store paris marais", desc: "متجر مفهوم فريد. أزياء وديكور ومقهى.", highlights: ["ملابس مميزة", "مقهى جميل"], tips: ["خذ وقتك للاستكشاف"], time: "أي وقت", duration: "١-٢ ساعة", budget: "متوسط-مرتفع" },
+  { id: 20, name: "Marché aux Puces", nameAr: "سوق الأنتيكات", lat: 48.90, lon: 2.34, cat: "antique", badges: ["أنتيكات", "سوق"], searchTerm: "marche aux puces saint ouen paris antiques", desc: "أكبر سوق أنتيكات في العالم!", highlights: ["أكبر سوق أنتيكات", "تنوع هائل"], tips: ["خصص نصف يوم", "المساومة مقبولة"], time: "صباح السبت/الأحد", duration: "٣-٥ ساعات", budget: "حسب الشراء" },
+  { id: 21, name: "Perrotin Gallery", nameAr: "غاليري بيروتان", lat: 48.86, lon: 2.36, cat: "gallery", badges: ["فن معاصر", "مجاني"], searchTerm: "perrotin gallery paris marais contemporary art", desc: "من أهم غاليريات الفن المعاصر في العالم.", highlights: ["فنانون عالميون", "الدخول مجاني"], tips: ["تحقق من المعارض"], time: "أي وقت", duration: "٣٠-٦٠ دقيقة", budget: "مجاني" },
+  { id: 22, name: "Ritz Paris", nameAr: "ريتز باريس", lat: 48.87, lon: 2.33, cat: "cafe", badges: ["فخامة", "تاريخي"], searchTerm: "ritz paris hotel tea room", desc: "شاي بعد الظهر في الفندق الأسطوري.", highlights: ["شاي فاخر", "أجواء تاريخية"], tips: ["الحجز ضروري"], time: "بعد الظهر", duration: "٢ ساعة", budget: "مرتفع جداً" },
+  { id: 23, name: "Père Lachaise", nameAr: "مقبرة بير لاشيز", lat: 48.86, lon: 2.39, cat: "landmark", badges: ["تاريخي", "مشاهير"], searchTerm: "pere lachaise cemetery paris jim morrison", desc: "أشهر مقبرة في العالم. مثوى المشاهير.", highlights: ["قبور مشاهير", "منحوتات فنية"], tips: ["احصل على خريطة"], time: "صباحاً", duration: "٢-٣ ساعات", budget: "مجاني" }
+];
+
+const CATS = {
+  museum: { label: "متاحف", icon: "🏛️", bg: "bg-museum" },
+  gallery: { label: "غاليريات", icon: "🎨", bg: "bg-gallery" },
+  patisserie: { label: "حلويات", icon: "🥐", bg: "bg-patisserie" },
+  cafe: { label: "مقاهي", icon: "☕", bg: "bg-cafe" },
+  restaurant: { label: "مطاعم", icon: "🍽️", bg: "bg-restaurant" },
+  shopping: { label: "تسوق", icon: "🛍️", bg: "bg-shopping" },
+  antique: { label: "أنتيكات", icon: "🏺", bg: "bg-antique" },
+  landmark: { label: "معالم", icon: "📍", bg: "bg-landmark" }
+};
+
+// Process places
+const places = PLACES.map(p => ({
+  ...p,
+  catInfo: CATS[p.cat],
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' Paris')}`,
+  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`,
+  imagesUrl: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.name + ' Paris France')}`
+}));
+
+let filter = 'all', query = '', lbPhotos = [], lbIdx = 0;
+const $ = id => document.getElementById(id);
+const toAr = n => String(n).split('').map(d => '٠١٢٣٤٥٦٧٨٩'[d] || d).join('');
+
+// Image fetching with fallback
+function getImageUrl(place, size = 400) {
+  // Use source.unsplash.com which redirects to actual images
+  return `https://source.unsplash.com/${size}x${Math.round(size*0.625)}/?${encodeURIComponent(place.searchTerm)}`;
+}
+
+function createCard(p) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-img ${p.catInfo.bg}">
+      <img src="${getImageUrl(p, 400)}" alt="${p.nameAr}" loading="lazy" onerror="this.style.display='none'">
+      <div class="placeholder">${p.catInfo.icon}<span>${p.nameAr}</span></div>
+      <div class="card-tag">${p.catInfo.icon} ${p.catInfo.label}</div>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">${p.nameAr}</h3>
+      <p class="card-desc">${p.desc}</p>
+      <div class="card-badges">${p.badges.map(b=>`<span class="badge">${b}</span>`).join('')}</div>
+      <div class="card-footer">
+        <div class="card-meta"><span>⏱️ ${p.duration}</span><span>💰 ${p.budget}</span></div>
+        <button class="map-btn" onclick="event.stopPropagation();window.open('${p.mapsUrl}','_blank')">📍 الخريطة</button>
+      </div>
+    </div>`;
+  card.onclick = () => openModal(p);
+  return card;
+}
+
+function render() {
+  const list = places.filter(p =>
+    (filter === 'all' || p.cat === filter) &&
+    (!query || `${p.name} ${p.nameAr} ${p.desc}`.toLowerCase().includes(query.toLowerCase()))
+  );
+  $('grid').innerHTML = '';
+  if (!list.length) {
+    $('grid').innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><h3>لا توجد نتائج</h3></div>';
+  } else {
+    list.forEach(p => $('grid').appendChild(createCard(p)));
+  }
+  $('count').textContent = toAr(list.length);
+}
+
+function openModal(p) {
+  // Generate multiple image URLs for gallery
+  lbPhotos = [
+    getImageUrl(p, 800),
+    `https://source.unsplash.com/800x500/?${encodeURIComponent(p.searchTerm)},interior`,
+    `https://source.unsplash.com/800x500/?${encodeURIComponent(p.searchTerm)},architecture`,
+    `https://source.unsplash.com/800x500/?paris,${encodeURIComponent(p.cat)}`
+  ];
+  
+  $('modalBody').innerHTML = `
+    <div class="modal-hero ${p.catInfo.bg}">
+      <img src="${lbPhotos[0]}" alt="${p.nameAr}" onerror="this.style.display='none'">
+      <div class="placeholder">${p.catInfo.icon}</div>
+      <div class="modal-overlay">
+        <h2 class="modal-title">${p.nameAr}</h2>
+        <p class="modal-subtitle">${p.name}</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="gallery-title">📷 معرض الصور</div>
+      <div class="gallery-scroll">
+        ${lbPhotos.map((url,i) => `
+          <div class="gallery-item ${p.catInfo.bg} ${i===0?'active':''}" onclick="openLightbox(${i})">
+            <img src="${url}" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="photo-btns">
+      <a href="${p.imagesUrl}" target="_blank" class="photo-btn primary">🔎 المزيد من الصور (Google)</a>
+      <a href="${p.mapsUrl}" target="_blank" class="photo-btn">🖼️ صور Google Maps</a>
+    </div>
+    <div class="modal-content">
+      <div class="facts">
+        <div class="fact">⏱️ المدة: ${p.duration}</div>
+        <div class="fact">🕐 أفضل وقت: ${p.time}</div>
+        <div class="fact">💰 الميزانية: ${p.budget}</div>
+        <div class="fact">${p.catInfo.icon} ${p.catInfo.label}</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">📝 الوصف</h3>
+        <p class="section-text">${p.desc}</p>
+      </div>
+      <div class="section">
+        <h3 class="section-title">✨ أبرز ما يميزه</h3>
+        <ul class="list check">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>
+      </div>
+      <div class="section">
+        <h3 class="section-title">💡 نصائح</h3>
+        <ul class="list tip">${p.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <a href="${p.mapsUrl}" target="_blank" class="action-btn primary">📍 افتح في الخريطة</a>
+      <a href="${p.directionsUrl}" target="_blank" class="action-btn secondary">🧭 الاتجاهات</a>
+    </div>`;
+  $('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  $('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function openLightbox(i) {
+  lbIdx = i;
+  updateLb();
+  $('lightbox').classList.add('active');
+}
+
+function updateLb() {
+  $('lbImg').src = lbPhotos[lbIdx];
+  $('lbCounter').textContent = `${lbIdx + 1} / ${lbPhotos.length}`;
+  document.querySelectorAll('.gallery-item').forEach((el,i) => el.classList.toggle('active', i === lbIdx));
+}
+
+function closeLb() { $('lightbox').classList.remove('active'); }
+function prevLb() { lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length; updateLb(); }
+function nextLb() { lbIdx = (lbIdx + 1) % lbPhotos.length; updateLb(); }
+
+// Itinerary
+function renderItin() {
+  const list = places.filter(p => ['museum','landmark','restaurant','patisserie'].includes(p.cat));
+  const days = list.length <= 8 ? 1 : list.length <= 16 ? 2 : 3;
+  const clusters = [], remaining = [...list];
+  let lat = 48.86, lon = 2.35;
+  
+  for (let d = 0; d < days && remaining.length; d++) {
+    const cluster = [];
+    const size = Math.ceil(remaining.length / (days - d));
+    for (let i = 0; i < size && remaining.length; i++) {
+      let nearest = 0, min = Infinity;
+      remaining.forEach((p, idx) => {
+        const dist = Math.sqrt((p.lat-lat)**2 + (p.lon-lon)**2);
+        if (dist < min) { min = dist; nearest = idx; }
+      });
+      const p = remaining.splice(nearest, 1)[0];
+      cluster.push(p);
+      lat = p.lat; lon = p.lon;
+    }
+    clusters.push(cluster);
+  }
+  
+  $('itinContent').innerHTML = clusters.map((day, di) => {
+    const morning = [], afternoon = [], evening = [];
+    day.forEach(p => {
+      const t = p.time.toLowerCase();
+      if (t.includes('صباح')) morning.push(p);
+      else if (t.includes('مساء') || t.includes('غروب')) evening.push(p);
+      else afternoon.push(p);
+    });
+    
+    const slot = (title, icon, ps) => !ps.length ? '' : `
+      <div class="time-slot">
+        <div class="slot-header"><span>${icon}</span><span>${title}</span></div>
+        <div class="slot-places">${ps.map(p => `
+          <div class="itin-card" onclick="openModal(places.find(x=>x.id===${p.id}))">
+            <div class="itin-img ${p.catInfo.bg}">
+              <img src="${getImageUrl(p, 160)}" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div>
+              <h4 class="itin-name">${p.nameAr}</h4>
+              <p class="itin-dur">⏱️ ${p.duration}</p>
+              <div class="card-badges">${p.badges.slice(0,2).map(b=>`<span class="badge">${b}</span>`).join('')}</div>
+            </div>
+          </div>`).join('')}</div>
+      </div>`;
+    
+    return `
+      <div class="itin-day">
+        <div class="day-header">
+          <div class="day-num">${toAr(di+1)}</div>
+          <h3 class="day-title">اليوم ${toAr(di+1)}</h3>
+        </div>
+        ${slot('الصباح', '🌅', morning)}
+        ${slot('الظهيرة', '☀️', afternoon)}
+        ${slot('المساء', '🌆', evening)}
+      </div>`;
+  }).join('');
+}
+
+// Events
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filter = btn.dataset.cat;
+    render();
+  };
+});
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    $('exploreView').classList.toggle('active', tab.dataset.view === 'explore');
+    $('itineraryView').classList.toggle('active', tab.dataset.view === 'itinerary');
+    if (tab.dataset.view === 'itinerary') renderItin();
+  };
+});
+
+$('search').oninput = e => { query = e.target.value; render(); };
+$('closeModal').onclick = closeModal;
+$('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
+$('lbClose').onclick = closeLb;
+$('lbPrev').onclick = prevLb;
+$('lbNext').onclick = nextLb;
+$('lightbox').onclick = e => { if (e.target === $('lightbox')) closeLb(); };
+document.onkeydown = e => {
+  if (e.key === 'Escape') { closeLb(); closeModal(); }
+  if ($('lightbox').classList.contains('active')) {
+    if (e.key === 'ArrowLeft') nextLb();
+    if (e.key === 'ArrowRight') prevLb();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
